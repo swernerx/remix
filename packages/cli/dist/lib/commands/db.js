@@ -1,0 +1,47 @@
+import * as process from 'node:process';
+import { formatHelpText } from "../help-text.js";
+export async function runDbCommand(argv, context) {
+    if (argv.length === 0 || argv.includes('-h') || argv.includes('--help')) {
+        process.stdout.write(getDbCommandHelpText());
+        return 0;
+    }
+    let [command, ...rest] = argv;
+    let dbCli = await import('@remix-run/data-table/cli');
+    let options = { argv: rest, cwd: context.cwd };
+    if (command === 'migrate') {
+        return dbCli.migrate(options);
+    }
+    if (command === 'wipe') {
+        return dbCli.wipe(options);
+    }
+    if (command === 'reset') {
+        return dbCli.reset(options);
+    }
+    if (command === 'seed') {
+        return dbCli.seed(options);
+    }
+    if (command === 'status') {
+        return dbCli.status(options);
+    }
+    throw new Error('Unknown db command: ' + command);
+}
+export function getDbCommandHelpText(target = process.stdout) {
+    return formatHelpText({
+        description: 'Manage the current app database.',
+        examples: [
+            'remix db wipe',
+            'remix db migrate',
+            'remix db migrate --to 20260715123000_add_users',
+            'remix db status',
+            'remix db seed',
+            'remix db reset',
+        ],
+        usage: [
+            'remix db wipe',
+            'remix db migrate [--to <migration>]',
+            'remix db status',
+            'remix db seed',
+            'remix db reset',
+        ],
+    }, target);
+}
