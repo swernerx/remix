@@ -1,3 +1,15 @@
+## v0.6.0
+
+### Minor Changes
+
+- Added a `--only` CLI flag and `only` config option to focus tests by matching suite names or full test names without editing source files to add `.only` modifiers.
+
+- Added a `--quiet`/`-q` CLI flag to omit skipped tests from reporter output.
+
+### Patch Changes
+
+- Fixed `.only` filtering so focused tests and suites apply across the entire test module instead of only within the nearest `describe` block. When `describe.only` and `it.only` are both present, the runner now executes the union of focused suites and focused tests.
+
 ## v0.5.0
 
 ### Minor Changes

@@ -2,6 +2,12 @@
 
 This is the changelog for [`data-table-mysql`](https://github.com/remix-run/remix/tree/main/packages/data-table-mysql). It follows [semantic versioning](https://semver.org/).
 
+## v0.4.1
+
+### Patch Changes
+
+- Use bound parameters for compiled `limit` and `offset` clauses.
+
 ## v0.4.0
 
 ### Minor Changes
